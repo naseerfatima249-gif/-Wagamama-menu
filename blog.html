@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog | WAGAMAMA Menu Guide</title>
+    <meta name="description" content="Read our latest articles, guides, and tips about Japanese-inspired cuisine in the UK.">
+    
+    <meta name="geo.region" content="GB">
+    <meta name="geo.placename" content="United Kingdom">
+    <link rel="alternate" hreflang="en-gb" href="https://wagamammenu-netlify.app/blog.html">
+    <link rel="canonical" href="https://wagamammenu-netlify.app/blog.html">
+    
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <!-- 
+    MULTI-PAGE ANCHOR INSTRUCTIONS FOR ADDING NEW BLOG POSTS:
+    1. Create a new HTML file in the `/blog/` folder.
+    2. Naming convention MUST be: YYYY-MM-DD-post-title.html (e.g., 2024-01-20-ramen-guide.html)
+    3. The auto-fetch system relies on specific meta tags to populate this page. Include these in the <head> of your new post:
+       <meta name="author" content="Muzammil Hussain">
+       <meta name="date" content="2024-01-20">
+       <meta name="category" content="Guides">
+       <meta property="og:image" content="path/to/image.jpg">
+       <meta name="description" content="Your 150-character excerpt goes here.">
+    4. The JavaScript below (js/blog-fetch.js) scans for these tags to render the cards.
+       (Note: In a pure static environment without a build step, the JS uses a simulated array of files. 
+       In production, you would use a static site generator like Jekyll/Hugo, or a Node.js script to read the directory).
+    -->
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="site-title">
+                <a href="index.html">WAGAMAMA</a>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about-us.html">About Us</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="contact-us.html">Contact Us</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content container">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--spacing-lg); flex-wrap: wrap; gap: var(--spacing-md);">
+            <h1>Latest Articles</h1>
+            
+            <!-- Search functionality placeholder -->
+            <div style="position: relative;">
+                <input type="text" placeholder="Search articles..." style="padding: 0.5rem 1rem; border: 1px solid var(--border-color); border-radius: 20px; outline: none;">
+            </div>
+        </div>
+        
+        <!-- Category filters -->
+        <div class="category-filters">
+            <button class="filter-btn active">All</button>
+            <button class="filter-btn">Guides</button>
+            <button class="filter-btn">News</button>
+            <button class="filter-btn">Vegan</button>
+            <button class="filter-btn">Reviews</button>
+        </div>
+
+        <!-- The blog grid will be populated by JavaScript -->
+        <div class="blog-grid" id="blog-grid-container">
+            <!-- Loading placeholder -->
+            <p>Loading articles...</p>
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination" id="pagination-container">
+            <!-- Will be populated by JS -->
+        </div>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2024 WAGAMAMA. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Load the blog fetching logic -->
+    <script src="js/blog-fetch.js"></script>
+</body>
+</html>
